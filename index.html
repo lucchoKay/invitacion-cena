@@ -2,119 +2,157 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Invitación Especial 💖</title>
+<title>Invitación</title>
 
 <style>
 body {
     margin: 0;
+    font-family: 'Segoe UI', sans-serif;
     height: 100vh;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Segoe UI', sans-serif;
+    color: white;
     overflow: hidden;
 }
 
-/* carta */
-.card {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    width: 300px;
-    text-align: center;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-    transform: scale(0);
-    animation: abrir 1.5s forwards;
+/* Fondo con imagen */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center/cover;
+    filter: brightness(0.6);
+    z-index: -2;
 }
 
-@keyframes abrir {
-    to {
-        transform: scale(1);
-    }
+/* Capa oscura elegante */
+body::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+    z-index: -1;
+}
+
+/* Tarjeta */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 380px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: fadeIn 1.5s ease;
 }
 
 h1 {
-    color: #ff4d6d;
+    font-size: 26px;
 }
 
-.nombre {
-    font-size: 22px;
-    color: #e63950;
-    font-weight: bold;
-    animation: latido 1s infinite;
+p {
+    line-height: 1.6;
+    font-size: 15px;
 }
 
-@keyframes latido {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-}
-
-button {
-    margin-top: 15px;
-    background: #ff4d6d;
-    color: white;
-    border: none;
-    padding: 10px 18px;
+/* Línea */
+.line {
+    width: 60px;
+    height: 3px;
+    background: #fff;
+    margin: 15px auto;
     border-radius: 10px;
+}
+
+/* Botones */
+button {
+    margin: 10px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
     cursor: pointer;
+    font-weight: bold;
     transition: 0.3s;
 }
 
+.si {
+    background: #ffcc70;
+    color: #333;
+}
+
+.no {
+    background: rgba(255,255,255,0.3);
+    color: white;
+}
+
 button:hover {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
-/* corazones */
-.heart {
-    position: absolute;
-    color: rgba(255,255,255,0.6);
-    font-size: 20px;
-    animation: flotar 6s linear infinite;
+/* Botón música */
+.music {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
 }
 
-@keyframes flotar {
-    from { transform: translateY(100vh); }
-    to { transform: translateY(-10vh); }
+/* Animación */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
 }
 </style>
 
 </head>
-
 <body>
 
-<div class="card">
-    <h1>🍽️ Invitación a cenar</h1>
+<div class="card" id="card">
 
-    <p class="nombre">Para ti 💖</p>
+    <h1>Una invitación</h1>
+    <div class="line"></div>
 
-    <p>Quiero invitarte a una noche especial ✨</p>
+    <p>
+        Hay momentos simples<br>
+        que se vuelven especiales…
+    </p>
 
-    <p><b>📍 Lugar:</b> Restaurante bonito</p>
-    <p><b>📅 Fecha:</b> Sábado</p>
-    <p><b>⏰ Hora:</b> 7:00 PM</p>
+    <p>
+        Caminar, hablar sin prisa,<br>
+        reír un poco y disfrutar del momento.
+    </p>
 
-    <button onclick="mostrarMensaje()">Aceptar 💌</button>
+    <p>
+        Tal vez un parque,<br>
+        una avenida… o algo rico para comer.
+    </p>
+
+    <button class="music" onclick="musica()">🎵 Escuchar ambiente</button>
+
+    <p><strong>¿Te gustaría?</strong></p>
+
+    <button class="si" onclick="responder('Me encantaría')">😊 Me encantaría</button>
+    <button class="no" onclick="responder('Suena perfecto')">✨ Suena perfecto</button>
+
 </div>
 
-<!-- música -->
-<audio autoplay loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-function mostrarMensaje() {
-    alert("Sabía que dirías que sí 💖");
+function musica() {
+    window.open("https://www.youtube.com/watch?v=ohfzM7vKZvU", "_blank");
 }
 
-// corazones
-for(let i = 0; i < 25; i++){
-    let heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "💖";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
-    document.body.appendChild(heart);
+function responder(respuesta) {
+    document.getElementById("card").innerHTML = `
+        <h1>Perfecto 😊</h1>
+        <p>Entonces será un momento bonito.</p>
+    `;
+
+    setTimeout(() => {
+        window.location.href = "https://wa.me/57TU_NUMERO?text=" + encodeURIComponent(respuesta);
+    }, 2000);
 }
 </script>
 
