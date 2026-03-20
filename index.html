@@ -2,64 +2,70 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Invitación 💖</title>
+<title>Invitación Especial 💖</title>
 
 <style>
 body {
     margin: 0;
     height: 100vh;
-    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     overflow: hidden;
 }
 
+/* carta */
 .card {
     background: white;
     padding: 40px;
     border-radius: 20px;
+    width: 300px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    animation: aparecer 1.5s ease;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    transform: scale(0);
+    animation: abrir 1.5s forwards;
+}
+
+@keyframes abrir {
+    to {
+        transform: scale(1);
+    }
 }
 
 h1 {
     color: #ff4d6d;
 }
 
-p {
-    font-size: 18px;
+.nombre {
+    font-size: 22px;
+    color: #e63950;
+    font-weight: bold;
+    animation: latido 1s infinite;
+}
+
+@keyframes latido {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
 }
 
 button {
+    margin-top: 15px;
     background: #ff4d6d;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 10px 18px;
     border-radius: 10px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 button:hover {
-    background: #e63950;
     transform: scale(1.1);
 }
 
-@keyframes aparecer {
-    from {
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* corazones animados */
+/* corazones */
 .heart {
     position: absolute;
     color: rgba(255,255,255,0.6);
@@ -68,12 +74,8 @@ button:hover {
 }
 
 @keyframes flotar {
-    from {
-        transform: translateY(100vh);
-    }
-    to {
-        transform: translateY(-10vh);
-    }
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
 }
 </style>
 
@@ -83,21 +85,30 @@ button:hover {
 
 <div class="card">
     <h1>🍽️ Invitación a cenar</h1>
-    <p>Hola 😊</p>
-    <p>Me gustaría invitarte a una cena especial 💖</p>
+
+    <p class="nombre">Para ti 💖</p>
+
+    <p>Quiero invitarte a una noche especial ✨</p>
 
     <p><b>📍 Lugar:</b> Restaurante bonito</p>
     <p><b>📅 Fecha:</b> Sábado</p>
     <p><b>⏰ Hora:</b> 7:00 PM</p>
 
-    <button onclick="alert('Espero que digas que sí 💖')">
-        Aceptar invitación 💌
-    </button>
+    <button onclick="mostrarMensaje()">Aceptar 💌</button>
 </div>
 
+<!-- música -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-// crear corazones animados
-for(let i = 0; i < 20; i++){
+function mostrarMensaje() {
+    alert("Sabía que dirías que sí 💖");
+}
+
+// corazones
+for(let i = 0; i < 25; i++){
     let heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "💖";
